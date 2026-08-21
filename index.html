@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #0A0A1A;
+    color: #d6dbe8;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+}
+
+
+
+
+nav {
+    background: linear-gradient(135deg, #0A0A1A, #1B213E);
+    color: white;
+
+    padding: 20px 50px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    border-bottom: 1px solid #1B213E;
+}
+
+nav h2 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00FF87, #60EFFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+nav div {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #d6dbe8;
+    text-decoration: none;
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #60EFFF;
+}
+
+
+
+.content {
+    max-width: 900px;
+
+    margin: 60px auto;
+    padding: 50px;
+
+    background-color: #1B213E;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+
+    border: 1px solid rgba(96, 239, 255, 0.15);
+
+    min-height: 500px;
+}
+
+.content h1 {
+    text-align: center;
+
+    font-size: 36px;
+    font-weight: 700;
+
+    margin-bottom: 35px;
+
+    background: linear-gradient(90deg, #00FF87, #60EFFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.content h2 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-weight: 500;
+
+    color: #60EFFF;
+}
+
+.content p {
+    margin-bottom: 20px;
+
+    font-size: 17px;
+
+    color: #b8c0d4;
+}
+
+.content strong {
+    color: #00FF87;
+}
+
+
+
+
+.navigation-buttons {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 50px;
+}
+
+.prev-btn,
+.next-btn {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    background: linear-gradient(90deg, #00FF87, #60EFFF);
+
+    color: #0A0A1A;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+
+
+
+form {
+    margin-top: 20px;
+}
+
+label {
+    font-weight: 500;
+    color: #d6dbe8;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 5px;
+
+    background-color: #0A0A1A;
+
+    border: 1px solid #2a3358;
+
+    border-radius: 5px;
+
+    color: #d6dbe8;
+
+    font-family: 'Inter', Arial, sans-serif;
+
+    font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6b7488;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #60EFFF;
+}
+
+textarea {
+    height: 130px;
+
+    resize: vertical;
+}
+
+button {
+    padding: 12px 25px;
+
+    background: linear-gradient(90deg, #00FF87, #60EFFF);
+
+    color: #0A0A1A;
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-weight: 500;
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    nav div {
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .content {
+        margin: 30px 15px;
+
+        padding: 30px 20px;
+    }
+
+    .content h1 {
+        font-size: 28px;
+    }
+
+    .content p {
+        font-size: 16px;
+    }
+
+    .navigation-buttons {
+        margin-top: 35px;
+    }
+
+}
+
+    </style>
+    <title>My Portfolio</title>
+</head>
+
+<body>
+
+    
+    <nav>
+        <h2>My Portfolio</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#biography">Biography</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    
+    <section id="home" class="content">
+
+        <h1>Welcome to My Portfolio</h1>
+
+        <h2>Reuel John Broce</h2>
+
+        <p>
+            Welcome to my personal portfolio. I am an Information Technology
+            student who is passionate about technology, computers, programming,
+            and web development.
+        </p>
+
+        <p>
+            This portfolio presents my journey as a student, my experiences,
+            achievements, interests, and my goal of becoming a professional
+            in the technology industry.
+        </p>
+
+        <div class="navigation-buttons">
+
+            <a href="#biography" class="next-btn">
+                Next →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    
+
+    <section id="biography" class="content">
+
+        <h1>Biography</h1>
+
+        <h2>Early Life</h2>
+
+        <p>
+            Reuel John Broce is an Information Technology student who is
+            passionate about technology, computers, and web development.
+            As a student, he is continuously learning and improving his
+            skills in programming and creating websites. His journey is
+            filled with challenges, new experiences, and opportunities to grow.
+        </p>
+
+        <p>
+            Through hard work, dedication, and continuous learning, Reuel aims
+            to develop his knowledge and skills to prepare for a successful
+            professional career in the technology industry. He believes that
+            every project and challenge is an opportunity to learn and become
+            a better developer.
+        </p>
+
+        <h2>Education</h2>
+
+        <p>
+            He is currently studying Information Technology at Central
+            Philippine State University and continues to improve his skills
+            in programming and web development.
+        </p>
+
+        <h2>Interests</h2>
+
+        <p>
+            His interests include coding, web design, gaming, art, cooking,
+            and learning new programming languages.
+        </p>
+
+        <div class="navigation-buttons">
+
+            <a href="#home" class="prev-btn">
+                ← Previous
+            </a>
+
+            <a href="#achievements" class="next-btn">
+                Next →
+            </a>
+
+        </div>
+
+    </section>
+
+
+   
+
+    <section id="achievements" class="content">
+
+        <h1>Achievements</h1>
+
+        <h2>Academic Journey</h2>
+
+        <p>
+            Reuel continues to work hard as an Information Technology
+            student. His academic journey has given him opportunities
+            to learn new concepts, complete projects, and develop his
+            skills in technology.
+        </p>
+
+        <h2>Programming</h2>
+
+<p>
+    Reuel is currently learning programming and developing his skills through
+    school activities, exercises, and personal projects. He is exploring
+    HTML, CSS, JavaScript,and other programming technologies as he
+    continues to build his knowledge and gain experience.
+</p>
+
+<h2>Web Development</h2>
+
+<p>
+    Reuel is currently learning web development and practicing how to create
+    websites and simple applications. Through his studies and projects, he
+    is gradually improving his creativity, problem-solving skills, and
+    understanding of how websites are designed and developed.
+</p>
+
+        <h2>Continuous Learning</h2>
+
+        <p>
+            Reuel continues to learn new technologies and programming
+            languages. He believes that every project and challenge is
+            an opportunity to improve his knowledge and skills.
+        </p>
+
+        <h2>Future Goals</h2>
+
+        <p>
+            His goal is to complete his studies, gain professional
+            experience, create meaningful projects, and become a
+            successful IT professional.
+        </p>
+
+        <div class="navigation-buttons">
+
+            <a href="#biography" class="prev-btn">
+                ← Previous
+            </a>
+
+            <a href="#contact" class="next-btn">
+                Next →
+            </a>
+
+        </div>
+
+    </section>
+
+
+   
+
+    <section id="contact" class="content">
+
+        <h1>Contact Me</h1>
+
+        <p>
+            Thank you for visiting my portfolio. If you would like to
+            learn more about me, my projects, or my journey as an
+            Information Technology student, you can contact me below.
+        </p>
+
+        <h2>Personal Information</h2>
+
+        <p>
+            <strong>Name:</strong> Reuel John Broce
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            Bachelor of Science in Information Technology
+        </p>
+
+        <p>
+            <strong>School:</strong>
+            Central Philippine State University
+        </p>
+
+        <h2>Contact Information</h2>
+
+        <p>
+            <strong>Email:</strong> reueldev7@gmail.com
+        </p>
+
+        <p>
+            <strong>Facebook:</strong> Reuel John M. Broce
+        </p>
+        <p>
+            <strong>GitHub:</strong> reueldev-byte
+        </p>
+
+        <h2>Send Me a Message</h2>
+
+        <form>
+
+            <label for="name">Your Name:</label>
+            <br>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+            >
+
+            <br><br>
+
+            <label for="email">Your Email:</label>
+            <br>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+            >
+
+            <br><br>
+
+            <label for="message">Your Message:</label>
+            <br>
+
+            <textarea
+                id="message"
+                placeholder="Write your message"
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+        <div class="navigation-buttons">
+
+            <a href="#achievements" class="prev-btn">
+                ← Previous
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
+```
